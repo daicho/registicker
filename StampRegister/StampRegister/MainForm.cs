@@ -621,6 +621,20 @@ public partial class MainForm : Form
                     Application.DoEvents();
                     if (stop) { StopRegister(); return; }
 
+                    if (Settings.Default.UseAI)
+                    {
+                        driver.FindElement(By.XPath("//span[text()='AIを使用しています']/../..//input")).Click();
+                    }
+                    else
+                    {
+                        driver.FindElement(By.XPath("//span[text()='AIを使用していません']/../..//input")).Click();
+                    }
+
+                    await Task.Delay(500);
+
+                    Application.DoEvents();
+                    if (stop) { StopRegister(); return; }
+
                     driver.FindElements(By.XPath("//select[@data-test='select-style-category']/option"))[baseTaste].Click();
                     await Task.Delay(500);
 
@@ -632,7 +646,6 @@ public partial class MainForm : Form
 
                     Application.DoEvents();
                     if (stop) { StopRegister(); return; }
-
 
                     driver.FindElement(By.XPath("//span[text()='選択したエリアで販売する']/../..//input")).Click();
                     await Task.Delay(500);

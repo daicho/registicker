@@ -20,6 +20,7 @@ public partial class SettingForm : Form
         Settings.Default.Copyright = copyright.Text;
         Settings.Default.Countries = countries.Text;
         Settings.Default.VerCount = ver1Only.Checked ? 1 : 2;
+        Settings.Default.UseAI = useAI.Checked;
 
         Settings.Default.BoyTitle1_en = boyTitle1_en.Text;
         Settings.Default.BoyTitle1_jp = boyTitle1_jp.Text;
@@ -96,6 +97,7 @@ public partial class SettingForm : Form
         copyright.Text = Settings.Default.Copyright;
         countries.Text = Settings.Default.Countries;
         ver1Only.Checked = Settings.Default.VerCount == 1;
+        useAI.Checked = Settings.Default.UseAI;
 
         boyTitle1_en.Text = Settings.Default.BoyTitle1_en;
         boyTitle1_jp.Text = Settings.Default.BoyTitle1_jp;
