@@ -755,7 +755,7 @@ public partial class MainForm : Form
                 {
                     // ページに移動
                     driver.Navigate().GoToUrl(item.SubItems[(int)Columns.Url1 + i].Text + "/image");
-                    await Task.Delay(1000);
+                    await Task.Delay(2000);
 
                     Application.DoEvents();
                     if (stop) { StopRegister(); return; }
@@ -767,7 +767,7 @@ public partial class MainForm : Form
                     if (stop) { StopRegister(); return; }
 
                     driver.FindElement(By.XPath("//p[contains(text(),'スタンプの個数を変更します。')]/../..//span[text()='OK']")).Click();
-                    await Task.Delay(1000);
+                    await Task.Delay(3000);
 
                     Application.DoEvents();
                     if (stop) { StopRegister(); return; }
@@ -782,7 +782,7 @@ public partial class MainForm : Form
                         await Task.Delay(100);
                     }
 
-                    await Task.Delay(1000);
+                    await Task.Delay(3000);
 
                     Application.DoEvents();
                     if (stop) { StopRegister(); return; }
